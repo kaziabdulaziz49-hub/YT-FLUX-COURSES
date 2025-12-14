@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>YT FLUX Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+    background:#181818;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #2a2a2a;
+}
+
+.brand{
+    font-size:22px;
+    font-weight:700;
+    color:#ff0033;
+}
+
+.user-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+}
+
+.admin-badge{
+    background:#22c55e;
+    color:#000;
+    padding:4px 8px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.logout{
+    color:#ff4d4d;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ---------- PAGE ---------- */
+.container{
+    padding:30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+/* ---------- COURSE CARD ---------- */
+.courses{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+}
+
+.course-card{
+    background:#181818;
+    border-radius:16px;
+    padding:18px;
+    transition:0.3s;
+    border:1px solid #262626;
+}
+
+.course-card:hover{
+    transform:translateY(-6px);
+    border-color:#ff0033;
+}
+
+.thumbnail{
+    background:linear-gradient(135deg,#ff0033,#ff7a00);
+    height:160px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:700;
+}
+
+.course-title{
+    font-size:18px;
+    margin-top:14px;
+    font-weight:600;
+}
+
+.price{
+    margin:10px 0;
+    font-size:20px;
+    font-weight:700;
+    color:#22c55e;
+}
+
+.buy-btn{
+    display:inline-block;
+    width:100%;
+    text-align:center;
+    padding:12px;
+    background:#ff0033;
+    color:#fff;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.buy-btn:hover{
+    background:#e6002d;
+}
+
+/* ---------- STATUS ---------- */
+.status{
+    margin-top:12px;
+    font-size:14px;
+    padding:8px;
+    border-radius:8px;
+    text-align:center;
+}
+
+.pending{
+    background:#332200;
+    color:#ffcc00;
+}
+
+.approved{
+    background:#00331a;
+    color:#22c55e;
+}
+
+/* ---------- ADMIN SECTION ---------- */
+.admin-section{
+    margin-top:50px;
+}
+
+.pending-box{
+    background:#181818;
+    padding:16px;
+    border-radius:12px;
+    margin-top:10px;
+    border:1px solid #262626;
+}
+
+.action-btn{
+    padding:6px 12px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:13px;
+    margin-left:6px;
+}
+
+.approve{
+    background:#22c55e;
+    color:#000;
+}
+
+.reject{
+    background:#ff4d4d;
+    color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div class="brand">YT FLUX COURSE</div>
+
+    <div class="user-info">
+        <span>{{ user.email }}</span>
+        {% if is_admin %}
+            <span class="admin-badge">ADMIN</span>
+        {% endif %}
+        <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+    </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <div class="section-title">My Courses</div>
+
+    <div class="courses">
+        <div class="course-card">
+            <div class="thumbnail">YT FLUX</div>
+
+            <div class="course-title">YouTube Growth in 60 Sec</div>
+            <div class="price">₹49</div>
+
+            {% if user.payment_status == "approved" %}
+                <div class="status approved">Access Granted</div>
+            {% elif user.payment_status == "pending" %}
+                <div class="status pending">Payment Pending</div>
+            {% else %}
+                <a href="{{ url_for('payment') }}" class="buy-btn">Buy Now</a>
+            {% endif %}
+        </div>
+        <div>
+    {% if is_admin %}
+    <div class="admin-section">
+        <div class="section-title">Pending Payments</div>
+
+        {% for u in pending_users %}
+            <div class="pending-box">
+                {{ u.email }}
+                <a href="{{ url_for('approve', user_id=u.id) }}" class="action-btn approve">Approve</a>
+                <a href="{{ url_for('reject', user_id=u.id) }}" class="action-btn reject">Reject</a>
+            </div>
+        {% else %}
+            <p style="opacity:0.6">No pending payments</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+<div class="course-card">
+    <h3>YouTube Growth in 60 Seconds</h3>
+    <p>Learn how to grow your YouTube channel fast.</p>
+
+    {% if user.paid %}
+        <a href="{{ url_for('watch_course') }}" class="btn watch">
+            ▶ Watch Now
+        </a>
+    {% else %}
+        <a href="{{ url_for('payment') }}" class="btn buy">
+            ₹49 Buy Now
+        </a>
+    {% endif %}
+</div>
+
+</body>
+</html>

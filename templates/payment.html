@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment | YT FLUX</title>
+
+    <!-- QR Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,.5);
+            animation: fadeUp .6s ease;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            opacity: .8;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 26px;
+            font-weight: bold;
+            color: #00ffcc;
+            margin-bottom: 15px;
+        }
+
+        .upi {
+            font-size: 13px;
+            opacity: .85;
+            margin-bottom: 15px;
+        }
+
+        #qrcode {
+            margin: 15px auto;
+            width: 220px;
+            height: 220px;
+            padding: 10px;
+            background: #fff;
+            border-radius: 12px;
+        }
+
+        .timer {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .note {
+            font-size: 12px;
+            opacity: .8;
+            margin-top: 15px;
+            line-height: 1.4;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,114,255,.4);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="title">YT FLUX COURSE</div>
+    <div class="subtitle">YouTube Growth in 60 Seconds</div>
+
+    <div class="price">₹49</div>
+    <div class="upi">UPI ID: <b>8263084667@fam</b></div>
+
+    <!-- QR -->
+    <div id="qrcode"></div>
+
+    <!-- Timer -->
+    <div class="timer" id="timer">03:00</div>
+
+    <div class="note">
+        Complete payment within 3 minutes.<br>
+        Access will be activated after admin approval.
+    </div>
+
+    <a href="/dashboard" class="btn">← Back to Dashboard</a>
+</div>
+
+<script>
+    // UPI DATA
+    const upi = "upi://pay?pa=8263084667@fam&pn=YT%20FLUX&am=49&cu=INR";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: upi,
+        width: 200,
+        height: 200
+    });
+
+    // Countdown Timer
+    let seconds = 180;
+    const timer = document.getElementById("timer");
+
+    const run = setInterval(() => {
+        let m = Math.floor(seconds / 60);
+        let s = seconds % 60;
+        timer.innerHTML =
+            `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+        if (seconds <= 0) {
+            clearInterval(run);
+            timer.innerHTML = "EXPIRED";
+            document.getElementById("qrcode").innerHTML =
+                "<p style='color:red;font-weight:bold;'>QR Expired</p>";
+        }
+        seconds--;
+    }, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course | YT FLUX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f0f0f;
+    color:#fff;
+}
+
+.top{
+    background:#181818;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #2a2a2a;
+}
+
+.brand{
+    font-size:20px;
+    font-weight:700;
+    color:#ff0033;
+}
+
+.back{
+    color:#00c6ff;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.container{
+    max-width:900px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.title{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.desc{
+    font-size:14px;
+    opacity:.8;
+    margin-bottom:20px;
+}
+
+.video-box{
+    background:#000;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+video{
+    width:100%;
+    height:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+    <div class="brand">YT FLUX COURSE</div>
+    <a href="/dashboard" class="back">← Back to Dashboard</a>
+</div>
+
+<div class="container">
+    <div class="title">YouTube Growth in 60 Seconds</div>
+    <div class="desc">
+        Learn how to grow your YouTube channel from zero to monetization.
+    </div>
+
+    <div class="video-box">
+        <video controls preload="auto">
+    <source src="{{ url_for('static', filename='course.mp4') }}" type="video/mp4">
+        </video>
+  
+    </div>
+</div>
+
+</body>
+</html>

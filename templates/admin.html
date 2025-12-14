@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel – YT FLUX</title>
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+        .card {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        a {
+            background: #22c55e;
+            color: black;
+            padding: 8px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>💳 Pending Payments (Admin Only)</h2>
+
+{% for user in users %}
+<div class="card">
+    <span>{{ user.email }}</span>
+    <a href="/approve/{{ user.id }}">Approve</a>
+</div>
+{% else %}
+<p>No pending approvals 🎉</p>
+{% endfor %}
+
+</body>
+</html>

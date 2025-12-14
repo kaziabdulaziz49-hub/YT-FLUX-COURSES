@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register – YT FLUX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f0f0f,#1a1a1a);
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+}
+
+.box{
+    background:#181818;
+    width:380px;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 20px 60px rgba(0,0,0,.7);
+    animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.logo{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#ff0033;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:13px;
+    opacity:.7;
+    margin-bottom:22px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:none;
+    background:#222;
+    color:#fff;
+    margin-bottom:14px;
+    outline:none;
+}
+
+input:focus{
+    background:#2a2a2a;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff0033;
+    border:none;
+    border-radius:10px;
+    color:#fff;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#e6002d;
+}
+
+.link{
+    margin-top:16px;
+    text-align:center;
+    font-size:13px;
+}
+
+.link a{
+    color:#ff0033;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.error{
+    background:#331111;
+    color:#ff4d4d;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:12px;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <div class="logo">YT FLUX</div>
+    <div class="subtitle">Create your account</div>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <input type="password" name="confirm" placeholder="Confirm password" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="link">
+        Already have an account? <a href="{{ url_for('login') }}">Login</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,65 @@
+body {
+    margin:0;
+    font-family:Arial;
+    background:#f9fafb;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 30px;
+    background:white;
+    border-bottom:1px solid #ddd;
+}
+
+.logo {
+    font-weight:800;
+    font-size:20px;
+}
+
+.user {
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.admin {
+    background:#16a34a;
+    color:white;
+    padding:3px 8px;
+    border-radius:6px;
+    font-size:12px;
+}
+
+.content {
+    padding:30px;
+}
+
+.course-card {
+    width:280px;
+    background:white;
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.thumb {
+    height:140px;
+    background:#ddd;
+    border-radius:10px;
+}
+
+.price {
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.btn {
+    display:block;
+    text-align:center;
+    background:#dc2626;
+    color:white;
+    padding:10px;
+    border-radius:8px;
+    text-decoration:none;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="yt-dashboard">
+
+    <!-- TOP BAR -->
+    <div class="yt-top">
+        <div class="logo">YT FLUX COURSE</div>
+        <div class="user-box">{{ user.email }}</div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="yt-sidebar">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/history" class="active">Payment History</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="yt-main">
+
+        <a href="/dashboard" class="btn btn-primary">← Back to Dashboard</a>
+
+        <h2 style="margin-top:20px;">Payment History</h2>
+
+        <!-- USER EMAIL -->
+        <p style="margin-top:10px;">
+            <strong>Email:</strong> {{ user.email }}
+        </p>
+
+        <p style="margin-top:10px;">
+            <strong>Payment Status:</strong>
+            {{ user.payment_status|capitalize }}
+        </p>
+
+        <p style="margin-top:10px;">
+            <strong>Course Access:</strong>
+            {% if user.paid %}
+                Approved
+            {% else %}
+                Not Active
+            {% endif %}
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>
